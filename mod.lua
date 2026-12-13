@@ -1,3 +1,4 @@
+-- Shows a menu of saved equipment sets while in custody.
 local function open_custody_loadout_menu()
 	if not managers.multi_profile then return end
 
@@ -33,3 +34,13 @@ local function open_custody_loadout_menu()
 
 	managers.system_menu:show_buttons(dialog_data)
 end
+
+-- Opens the menu automatically when entering custody.
+Hooks:PostHook(IngameWaitingForRespawnState, "at_enter", "CustodyLoadoutSwitch_AutoMenu", function(self)
+	-- Kleine Verzögerung, damit das Custody-UI fertig ist
+	DelayedCalls:Add("CustodyLoadoutSwitch_OpenMenu", 0.8, function()
+		if game_state_machine:current_state_name() == "ingame_waiting_for_respawn" then
+			open_custody_loadout_menu()
+		end
+	end)
+end)
