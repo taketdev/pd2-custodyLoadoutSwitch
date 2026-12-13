@@ -12,6 +12,12 @@
 When you enter custody, a small menu automatically opens showing all your profiles from the equipment tab.  
 You can select a new set or simply cancel. The change only takes effect when you spawn back in after being traded.
 
+## ⚠️ Early Version
+
+This is an early version of the mod. Bugs can still occur, including when used together with other mods.
+
+If you find a bug, you can contact me on Discord: **realtaket**
+
 ## ✨ Features
 
 - ✅ Optional loadout switch during custody
