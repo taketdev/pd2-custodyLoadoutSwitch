@@ -3,8 +3,8 @@ local function open_custody_loadout_menu()
 	if not managers.multi_profile then return end
 
 	local dialog_data = {
-		title = "Loadout wechseln",
-		text = "Wähle ein neues Set oder breche ab.\nDer Wechsel gilt erst beim nächsten Spawn.",
+		title = "Switch Loadout",
+		text = "Select a new set or cancel.\nThe change only takes effect on the next spawn.",
 		button_list = {},
 		id = "custody_loadout_switch"
 	}
@@ -20,15 +20,15 @@ local function open_custody_loadout_menu()
 			callback_func = function()
 				if i ~= current_index then
 					managers.multi_profile:set_current_profile(i)
-					managers.chat:feed_system_message(ChatManager.GAME, "Neues Set ausgewählt: " .. name)
+					managers.chat:feed_system_message(ChatManager.GAME, "New set selected: " .. name)
 				end
 			end
 		})
 	end
 
-	-- Abbrechen-Button
+	-- Cancel button
 	table.insert(dialog_data.button_list, {
-		text = "Abbrechen (aktuelles Set behalten)",
+		text = "Cancel (keep current set)",
 		cancel_button = true
 	})
 
