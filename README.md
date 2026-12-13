@@ -21,6 +21,7 @@ If you find a bug, you can contact me on Discord: **realtaket**
 ## 🐛 Known Bugs
 
 - When another player joins a running heist, the player's hands may sometimes disappear.
+- Sometimes the current set is shown incorrectly (the wrong set is marked as the active one).
 
 ## ✨ Features
 
