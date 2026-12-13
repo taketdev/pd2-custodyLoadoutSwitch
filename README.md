@@ -1,34 +1,55 @@
 # pd2-custodyLoadoutSwitch
 
-A Payday 2 SuperBLT mod that lets you switch between your saved equipment sets while in police custody.
+ ██████╗  █████╗ ██╗   ██╗██████╗  █████╗ ██╗   ██╗    ██████╗ 
+ ██╔══██╗██╔══██╗╚██╗ ██╔╝██╔══██╗██╔══██╗╚██╗ ██╔╝    ╚════██╗
+ ██████╔╝███████║ ╚████╔╝ ██║  ██║███████║ ╚████╔╝      █████╔╝
+ ██╔═══╝ ██╔══██║  ╚██╔╝  ██║  ██║██╔══██║  ╚██╔╝      ██╔═══╝ 
+ ██║     ██║  ██║   ██║   ██████╔╝██║  ██║   ██║       ███████╗
+ ╚═╝     ╚═╝  ╚═╝   ╚═╝   ╚═════╝ ╚═╝  ╚═╝   ╚═╝       ╚══════╝
 
-When you enter custody, a small menu automatically opens showing all your profiles from the equipment tab. You can select a new set or simply cancel. The change only takes effect when you spawn back in after being traded.
+**A Payday 2 SuperBLT mod** that lets you switch between your saved equipment sets while in police custody.
 
-## Features
+When you enter custody, a small menu automatically opens showing all your profiles from the equipment tab.  
+You can select a new set or simply cancel. The change only takes effect when you spawn back in after being traded.
 
-- Optional loadout switch during custody
-- Uses your normal saved sets from the main menu equipment tab
-- Change applies only after the next trade / spawn
-- No forced switch — you can always keep your current set
-- Automatic menu on entering custody
+## ✨ Features
 
-## Requirements
+- ✅ Optional loadout switch during custody
+- ✅ Uses your normal saved sets from the main menu equipment tab
+- ✅ Change applies only after the next trade / spawn
+- ✅ No forced switch — you can always keep your current set
+- ✅ Automatic menu on entering custody
+
+## 🚧 Planned / Upcoming Features
+
+- ❌ Configurable number of displayed loadout sets
+- ❌ Filter which sets are shown (all, selected, or exclude current)
+- ❌ Multiple ways to open the menu: automatic, keybind, or on-screen button
+- ❌ Adjustable delay for automatic menu opening
+- ❌ Toggle for chat notification after switching
+- ❌ Option to mark the current set in the menu
+- ❌ Customizable menu title and text
+- ❌ Show menu only once per custody session
+- ❌ Customizable button text and size
+- ❌ Quick-switch keybinds without opening the full menu
+
+## 📋 Requirements
 
 - [SuperBLT](https://superblt.znix.xyz/)
 
-## Installation
+## 📥 Installation
 
 1. Download the latest release (or clone the repo)
 2. Place the `CustodyLoadoutSwitch` folder into your `PAYDAY 2/mods/` directory
 3. Make sure SuperBLT is installed and up to date
 
-## Usage
+## 🎮 Usage
 
 1. Go into custody
 2. A menu with your saved sets opens automatically
 3. Select a different set or cancel
 4. The chosen set will be active when you are traded back in
 
-## License
+## 📄 License
 
 MIT
