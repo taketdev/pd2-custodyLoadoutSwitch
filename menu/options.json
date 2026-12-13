@@ -1,0 +1,53 @@
+{
+	"menu_id": "custody_loadout_switch_options",
+	"parent_menu_id": "blt_options",
+	"title": "cls_options_title",
+	"description": "cls_options_desc",
+	"back_callback": "CustodyLoadoutSwitch_Save",
+	"items": [
+		{
+			"type": "toggle",
+			"id": "auto_open_menu",
+			"title": "cls_auto_open_menu_title",
+			"description": "cls_auto_open_menu_desc",
+			"callback": "CustodyLoadoutSwitch_Toggle",
+			"value": "auto_open_menu",
+			"default_value": true
+		},
+		{
+			"type": "slider",
+			"id": "menu_delay",
+			"title": "cls_menu_delay_title",
+			"description": "cls_menu_delay_desc",
+			"callback": "CustodyLoadoutSwitch_Slider",
+			"value": "menu_delay",
+			"default_value": 0.8,
+			"min": 0,
+			"max": 3,
+			"step": 0.1,
+			"display_precision": 1
+		},
+		{
+			"type": "divider",
+			"size": 16
+		},
+		{
+			"type": "toggle",
+			"id": "chat_notification",
+			"title": "cls_chat_notification_title",
+			"description": "cls_chat_notification_desc",
+			"callback": "CustodyLoadoutSwitch_Toggle",
+			"value": "chat_notification",
+			"default_value": true
+		},
+		{
+			"type": "toggle",
+			"id": "mark_current_set",
+			"title": "cls_mark_current_set_title",
+			"description": "cls_mark_current_set_desc",
+			"callback": "CustodyLoadoutSwitch_Toggle",
+			"value": "mark_current_set",
+			"default_value": true
+		}
+	]
+}

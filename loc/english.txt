@@ -1,0 +1,16 @@
+{
+	"cls_options_title": "Custody Loadout Switch",
+	"cls_options_desc": "Settings for Custody Loadout Switch",
+
+	"cls_auto_open_menu_title": "Auto-open menu in custody",
+	"cls_auto_open_menu_desc": "Automatically open the loadout menu when you enter custody.",
+
+	"cls_menu_delay_title": "Menu open delay",
+	"cls_menu_delay_desc": "Delay in seconds before the custody loadout menu opens.",
+
+	"cls_chat_notification_title": "Chat notification",
+	"cls_chat_notification_desc": "Show a chat message when a new set is selected.",
+
+	"cls_mark_current_set_title": "Mark current set",
+	"cls_mark_current_set_desc": "Highlight the currently active set in the custody menu."
+}
