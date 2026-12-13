@@ -35,11 +35,11 @@ If you find a bug, you can contact me on Discord: **realtaket**
 - ✅ Toggle for chat notification after switching
 - ✅ Option to mark the current set in the menu
 - ✅ Configurable number of displayed loadout sets
+- ✅ Multiple ways to open the menu: automatic, keybind, or on-screen button
 
 ## 🚧 Planned / Upcoming Features
 
 - ❌ Filter which sets are shown (all, selected, or exclude current)
-- ❌ Multiple ways to open the menu: automatic, keybind, or on-screen button
 - ❌ Quick-switch keybinds without opening the full menu
 
 ## 📋 Requirements

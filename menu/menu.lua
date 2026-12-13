@@ -4,6 +4,7 @@ CustodyLoadoutSwitch.data_path = SavePath .. "custody_loadout_switch.json"
 CustodyLoadoutSwitch.settings = {
 	auto_open_menu = true,
 	menu_delay = 0.8,
+	show_onscreen_button = false,
 	max_displayed_sets = 30,
 	chat_notification = true,
 	mark_current_set = true
@@ -50,6 +51,12 @@ Hooks:Add("MenuManagerInitialize", "CustodyLoadoutSwitch_MenuInit", function(men
 
 	MenuCallbackHandler.CustodyLoadoutSwitch_Save = function(this, item)
 		CustodyLoadoutSwitch:Save()
+	end
+
+	MenuCallbackHandler.CustodyLoadoutSwitch_KeybindOpen = function()
+		if CustodyLoadoutSwitch.try_open_menu then
+			CustodyLoadoutSwitch.try_open_menu()
+		end
 	end
 
 	CustodyLoadoutSwitch:Load()

@@ -28,6 +28,25 @@
 			"display_precision": 1
 		},
 		{
+			"type": "toggle",
+			"id": "show_onscreen_button",
+			"title": "cls_show_onscreen_button_title",
+			"description": "cls_show_onscreen_button_desc",
+			"callback": "CustodyLoadoutSwitch_Toggle",
+			"value": "show_onscreen_button",
+			"default_value": false
+		},
+		{
+			"type": "keybind",
+			"id": "cls_keybind_open",
+			"title": "cls_keybind_open_title",
+			"description": "cls_keybind_open_desc",
+			"keybind_id": "custody_loadout_switch_open",
+			"run_in_game": true,
+			"run_in_menu": false,
+			"func": "CustodyLoadoutSwitch_KeybindOpen"
+		},
+		{
 			"type": "divider",
 			"size": 16
 		},

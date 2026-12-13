@@ -8,6 +8,14 @@
 	"cls_menu_delay_title": "Menu open delay",
 	"cls_menu_delay_desc": "Delay in seconds before the custody loadout menu opens.",
 
+	"cls_show_onscreen_button_title": "On-screen button in custody",
+	"cls_show_onscreen_button_desc": "Show a clickable button on screen while in custody to open the loadout menu.",
+
+	"cls_keybind_open_title": "Open loadout menu keybind",
+	"cls_keybind_open_desc": "Keybind to open the loadout menu while in custody.",
+
+	"cls_onscreen_button_text": "Open Loadout Menu",
+
 	"cls_max_displayed_sets_title": "Max displayed sets",
 	"cls_max_displayed_sets_desc": "Maximum number of loadout sets shown in the custody menu (first sets by order).",
 
