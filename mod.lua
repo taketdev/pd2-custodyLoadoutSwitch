@@ -37,7 +37,7 @@ end
 
 -- Opens the menu automatically when entering custody.
 Hooks:PostHook(IngameWaitingForRespawnState, "at_enter", "CustodyLoadoutSwitch_AutoMenu", function(self)
-	-- Kleine Verzögerung, damit das Custody-UI fertig ist
+	-- Short delay so the custody UI can finish loading
 	DelayedCalls:Add("CustodyLoadoutSwitch_OpenMenu", 0.8, function()
 		if game_state_machine:current_state_name() == "ingame_waiting_for_respawn" then
 			open_custody_loadout_menu()
