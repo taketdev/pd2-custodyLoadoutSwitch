@@ -30,15 +30,16 @@ If you find a bug, you can contact me on Discord: **realtaket**
 - ✅ Change applies only after the next trade / spawn
 - ✅ No forced switch — you can always keep your current set
 - ✅ Automatic menu on entering custody
+- ✅ Mod settings menu under BLT Options
+- ✅ Adjustable delay for automatic menu opening
+- ✅ Toggle for chat notification after switching
+- ✅ Option to mark the current set in the menu
 
 ## 🚧 Planned / Upcoming Features
 
 - ❌ Configurable number of displayed loadout sets
 - ❌ Filter which sets are shown (all, selected, or exclude current)
 - ❌ Multiple ways to open the menu: automatic, keybind, or on-screen button
-- ❌ Adjustable delay for automatic menu opening
-- ❌ Toggle for chat notification after switching
-- ❌ Option to mark the current set in the menu
 - ❌ Quick-switch keybinds without opening the full menu
 
 ## 📋 Requirements
