@@ -8,6 +8,9 @@
 	"cls_menu_delay_title": "Menu open delay",
 	"cls_menu_delay_desc": "Delay in seconds before the custody loadout menu opens.",
 
+	"cls_max_displayed_sets_title": "Max displayed sets",
+	"cls_max_displayed_sets_desc": "Maximum number of loadout sets shown in the custody menu (first sets by order).",
+
 	"cls_chat_notification_title": "Chat notification",
 	"cls_chat_notification_desc": "Show a chat message when a new set is selected.",
 

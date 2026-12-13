@@ -32,6 +32,19 @@
 			"size": 16
 		},
 		{
+			"type": "slider",
+			"id": "max_displayed_sets",
+			"title": "cls_max_displayed_sets_title",
+			"description": "cls_max_displayed_sets_desc",
+			"callback": "CustodyLoadoutSwitch_Slider",
+			"value": "max_displayed_sets",
+			"default_value": 30,
+			"min": 1,
+			"max": 50,
+			"step": 1,
+			"display_precision": 0
+		},
+		{
 			"type": "toggle",
 			"id": "chat_notification",
 			"title": "cls_chat_notification_title",

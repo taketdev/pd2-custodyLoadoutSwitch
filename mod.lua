@@ -12,8 +12,14 @@ local function open_custody_loadout_menu()
 	}
 
 	local current_index = managers.multi_profile:current_profile_index()
+	local profile_count = managers.multi_profile:profile_count()
+	local max_displayed = math.floor(tonumber(settings.max_displayed_sets) or 30)
+	if max_displayed < 1 then
+		max_displayed = 1
+	end
+	local display_count = math.min(profile_count, max_displayed)
 
-	for i = 1, managers.multi_profile:profile_count() do
+	for i = 1, display_count do
 		local name = managers.multi_profile:profile_name(i)
 		local is_current = (i == current_index)
 		local mark_current = settings.mark_current_set ~= false

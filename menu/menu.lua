@@ -4,6 +4,7 @@ CustodyLoadoutSwitch.data_path = SavePath .. "custody_loadout_switch.json"
 CustodyLoadoutSwitch.settings = {
 	auto_open_menu = true,
 	menu_delay = 0.8,
+	max_displayed_sets = 30,
 	chat_notification = true,
 	mark_current_set = true
 }
@@ -39,7 +40,12 @@ Hooks:Add("MenuManagerInitialize", "CustodyLoadoutSwitch_MenuInit", function(men
 	end
 
 	MenuCallbackHandler.CustodyLoadoutSwitch_Slider = function(this, item)
-		CustodyLoadoutSwitch.settings[item:name()] = item:value()
+		local value = item:value()
+		local name = item:name()
+		if name == "max_displayed_sets" then
+			value = math.floor(value + 0.5)
+		end
+		CustodyLoadoutSwitch.settings[name] = value
 	end
 
 	MenuCallbackHandler.CustodyLoadoutSwitch_Save = function(this, item)
