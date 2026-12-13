@@ -34,10 +34,10 @@ If you find a bug, you can contact me on Discord: **realtaket**
 - ✅ Adjustable delay for automatic menu opening
 - ✅ Toggle for chat notification after switching
 - ✅ Option to mark the current set in the menu
+- ✅ Configurable number of displayed loadout sets
 
 ## 🚧 Planned / Upcoming Features
 
-- ❌ Configurable number of displayed loadout sets
 - ❌ Filter which sets are shown (all, selected, or exclude current)
 - ❌ Multiple ways to open the menu: automatic, keybind, or on-screen button
 - ❌ Quick-switch keybinds without opening the full menu
