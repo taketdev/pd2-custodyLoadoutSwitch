@@ -18,6 +18,10 @@ This is an early version of the mod. Bugs can still occur, including when used t
 
 If you find a bug, you can contact me on Discord: **realtaket**
 
+## 🐛 Known Bugs
+
+- When another player joins a running heist, the player's hands may sometimes disappear.
+
 ## ✨ Features
 
 - ✅ Optional loadout switch during custody
