@@ -28,9 +28,6 @@ You can select a new set or simply cancel. The change only takes effect when you
 - ❌ Adjustable delay for automatic menu opening
 - ❌ Toggle for chat notification after switching
 - ❌ Option to mark the current set in the menu
-- ❌ Customizable menu title and text
-- ❌ Show menu only once per custody session
-- ❌ Customizable button text and size
 - ❌ Quick-switch keybinds without opening the full menu
 
 ## 📋 Requirements
