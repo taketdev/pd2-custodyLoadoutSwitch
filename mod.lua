@@ -64,6 +64,40 @@ function CustodyLoadoutSwitch.try_open_menu()
 	CustodyLoadoutSwitch.open_menu()
 end
 
+function CustodyLoadoutSwitch:get_filtered_indices()
+	local settings = self.settings or {}
+	local indices = {}
+	local filter = math.floor(tonumber(settings.set_filter) or 1)
+	local current_index = managers.multi_profile:current_profile_index()
+	local profile_count = managers.multi_profile:profile_count()
+
+	for i = 1, profile_count do
+		local include = true
+
+		if filter == 2 then
+			include = self:is_set_selected(i)
+		elseif filter == 3 then
+			include = i ~= current_index
+		end
+
+		if include then
+			table.insert(indices, i)
+		end
+	end
+
+	local max_displayed = math.floor(tonumber(settings.max_displayed_sets) or 30)
+	if max_displayed < 1 then
+		max_displayed = 1
+	end
+
+	local limited = {}
+	for i = 1, math.min(#indices, max_displayed) do
+		table.insert(limited, indices[i])
+	end
+
+	return limited
+end
+
 -- Shows a menu of saved equipment sets while in custody.
 function CustodyLoadoutSwitch.open_menu()
 	if not managers.multi_profile then
@@ -80,14 +114,13 @@ function CustodyLoadoutSwitch.open_menu()
 	}
 
 	local current_index = managers.multi_profile:current_profile_index()
-	local profile_count = managers.multi_profile:profile_count()
-	local max_displayed = math.floor(tonumber(settings.max_displayed_sets) or 30)
-	if max_displayed < 1 then
-		max_displayed = 1
-	end
-	local display_count = math.min(profile_count, max_displayed)
+	local indices = CustodyLoadoutSwitch:get_filtered_indices()
 
-	for i = 1, display_count do
+	if #indices == 0 then
+		dialog_data.text = "No loadout sets match the current filter.\nChange the filter in the mod settings."
+	end
+
+	for _, i in ipairs(indices) do
 		local name = managers.multi_profile:profile_name(i)
 		local is_current = (i == current_index)
 		local mark_current = settings.mark_current_set ~= false

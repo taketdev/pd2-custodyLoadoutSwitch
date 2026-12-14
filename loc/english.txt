@@ -29,6 +29,18 @@
 	"cls_max_displayed_sets_title": "Max displayed sets",
 	"cls_max_displayed_sets_desc": "Maximum number of loadout sets shown in the custody menu (first sets by order).",
 
+	"cls_set_filter_title": "Set filter",
+	"cls_set_filter_desc": "Which loadout sets are shown in the custody menu.",
+	"cls_set_filter_all": "All sets",
+	"cls_set_filter_selected": "Selected sets only",
+	"cls_set_filter_exclude_current": "Exclude current set",
+
+	"cls_configure_selected_button_title": "Configure selected sets",
+	"cls_configure_selected_button_desc": "Choose which sets are shown when the filter is set to Selected sets only.",
+	"cls_configure_selected_title": "Selected Sets",
+	"cls_configure_selected_text": "Toggle which sets should appear in the custody menu.",
+	"cls_configure_selected_done": "Done",
+
 	"cls_chat_notification_title": "Chat notification",
 	"cls_chat_notification_desc": "Show a chat message when a new set is selected.",
 
