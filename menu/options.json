@@ -37,6 +37,24 @@
 			"default_value": false
 		},
 		{
+			"type": "multiple_choice",
+			"id": "button_position",
+			"title": "cls_button_position_title",
+			"description": "cls_button_position_desc",
+			"callback": "CustodyLoadoutSwitch_MultiChoice",
+			"items": [
+				"cls_pos_bottom_center",
+				"cls_pos_bottom_left",
+				"cls_pos_bottom_right",
+				"cls_pos_center",
+				"cls_pos_top_center",
+				"cls_pos_top_left",
+				"cls_pos_top_right"
+			],
+			"value": "button_position",
+			"default_value": 1
+		},
+		{
 			"type": "keybind",
 			"id": "cls_keybind_open",
 			"title": "cls_keybind_open_title",

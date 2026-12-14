@@ -5,6 +5,7 @@ CustodyLoadoutSwitch.settings = {
 	auto_open_menu = true,
 	menu_delay = 0.8,
 	show_onscreen_button = false,
+	button_position = 1,
 	max_displayed_sets = 30,
 	chat_notification = true,
 	mark_current_set = true
@@ -47,6 +48,10 @@ Hooks:Add("MenuManagerInitialize", "CustodyLoadoutSwitch_MenuInit", function(men
 			value = math.floor(value + 0.5)
 		end
 		CustodyLoadoutSwitch.settings[name] = value
+	end
+
+	MenuCallbackHandler.CustodyLoadoutSwitch_MultiChoice = function(this, item)
+		CustodyLoadoutSwitch.settings[item:name()] = item:value()
 	end
 
 	MenuCallbackHandler.CustodyLoadoutSwitch_Save = function(this, item)

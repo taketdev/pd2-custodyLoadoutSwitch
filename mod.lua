@@ -1,3 +1,52 @@
+local BUTTON_MARGIN = 48
+
+local BUTTON_POSITIONS = {
+	-- bottom_center
+	function(panel, w, h)
+		panel:set_center_x(w * 0.5)
+		panel:set_bottom(h - BUTTON_MARGIN)
+	end,
+	-- bottom_left
+	function(panel, w, h)
+		panel:set_left(BUTTON_MARGIN)
+		panel:set_bottom(h - BUTTON_MARGIN)
+	end,
+	-- bottom_right
+	function(panel, w, h)
+		panel:set_right(w - BUTTON_MARGIN)
+		panel:set_bottom(h - BUTTON_MARGIN)
+	end,
+	-- center
+	function(panel, w, h)
+		panel:set_center(w * 0.5, h * 0.5)
+	end,
+	-- top_center
+	function(panel, w, h)
+		panel:set_center_x(w * 0.5)
+		panel:set_top(BUTTON_MARGIN)
+	end,
+	-- top_left
+	function(panel, w, h)
+		panel:set_left(BUTTON_MARGIN)
+		panel:set_top(BUTTON_MARGIN)
+	end,
+	-- top_right
+	function(panel, w, h)
+		panel:set_right(w - BUTTON_MARGIN)
+		panel:set_top(BUTTON_MARGIN)
+	end
+}
+
+function CustodyLoadoutSwitch.close_menu()
+	if not managers.system_menu then
+		return
+	end
+
+	if managers.system_menu:is_active_by_id("custody_loadout_switch") then
+		managers.system_menu:close("custody_loadout_switch")
+	end
+end
+
 -- Opens the loadout menu if the player is currently in custody.
 function CustodyLoadoutSwitch.try_open_menu()
 	if not CustodyLoadoutSwitch or not managers.multi_profile then
@@ -71,74 +120,85 @@ function CustodyLoadoutSwitch:hide_onscreen_button()
 		self._mouse_id = nil
 	end
 
-	if alive(self._button_panel) then
-		self._button_panel:parent():remove(self._button_panel)
+	if self._ws and managers.gui_data then
+		managers.gui_data:destroy_workspace(self._ws)
 	end
 
+	self._ws = nil
 	self._button_panel = nil
 end
 
 function CustodyLoadoutSwitch:show_onscreen_button()
 	self:hide_onscreen_button()
 
-	if not managers.hud then
+	if not managers.gui_data or not managers.mouse_pointer then
 		return
 	end
 
-	local hud = managers.hud:script(PlayerBase.PLAYER_INFO_HUD_PD2)
-	if not hud or not alive(hud.panel) then
-		return
-	end
+	self._ws = managers.gui_data:create_fullscreen_workspace()
+	local ws_panel = self._ws:panel()
 
-	local panel = hud.panel:panel({
+	local panel = ws_panel:panel({
 		name = "cls_loadout_button_panel",
-		layer = 50
+		layer = 1000
 	})
 
-	local label = managers.localization and managers.localization:exists("cls_onscreen_button_text")
-			and managers.localization:text("cls_onscreen_button_text")
-		or "Open Loadout Menu"
+	local label = managers.localization and managers.localization:text("cls_onscreen_button_text") or "Open Loadout Menu"
 
 	local button = panel:text({
 		name = "cls_loadout_button",
 		text = label,
-		font = tweak_data.menu.pd2_medium_font,
-		font_size = tweak_data.menu.pd2_medium_font_size,
+		font = tweak_data.menu.pd2_small_font,
+		font_size = tweak_data.menu.pd2_small_font_size,
 		color = Color.white,
 		align = "center",
 		vertical = "center",
 		layer = 1
 	})
 
-	managers.hud:make_fine_text(button)
+	local _, _, text_w, text_h = button:text_rect()
+	button:set_size(text_w, text_h)
 
-	local pad_x = 14
-	local pad_y = 10
+	local pad_x = 10
+	local pad_y = 6
 	local bg = panel:rect({
 		name = "bg",
-		color = Color.black:with_alpha(0.65),
+		color = Color.black:with_alpha(0.7),
 		layer = 0
 	})
 	bg:set_size(button:w() + pad_x * 2, button:h() + pad_y * 2)
 	button:set_center(bg:center())
 
 	panel:set_size(bg:w(), bg:h())
-	panel:set_center_x(hud.panel:w() * 0.5)
-	panel:set_bottom(hud.panel:h() - 140)
+
+	local position = math.floor(tonumber(self.settings.button_position) or 1)
+	local apply_position = BUTTON_POSITIONS[position] or BUTTON_POSITIONS[1]
+	apply_position(panel, ws_panel:w(), ws_panel:h())
 
 	self._button_panel = panel
 
-	if managers.mouse_pointer then
-		self._mouse_id = "cls_loadout_button_mouse"
-		managers.mouse_pointer:use_mouse({
-			id = self._mouse_id,
-			mouse_click = function(o, button_id, x, y)
-				if button_id == Idstring("0") and alive(panel) and panel:inside(x, y) then
+	self._mouse_id = "cls_loadout_button_mouse"
+	managers.mouse_pointer:use_mouse({
+		id = self._mouse_id,
+		mouse_press = function(o, button_id, x, y)
+			if button_id ~= Idstring("0") or not alive(panel) then
+				return
+			end
+
+			if panel:inside(x, y) then
+				CustodyLoadoutSwitch.try_open_menu()
+				return
+			end
+
+			-- Some HUD setups need converted mouse coordinates.
+			if managers.mouse_pointer.convert_mouse_pos then
+				local cx, cy = managers.mouse_pointer:convert_mouse_pos(x, y)
+				if panel:inside(cx, cy) then
 					CustodyLoadoutSwitch.try_open_menu()
 				end
 			end
-		})
-	end
+		end
+	})
 end
 
 -- Opens the menu automatically when entering custody.
@@ -146,7 +206,7 @@ Hooks:PostHook(IngameWaitingForRespawnState, "at_enter", "CustodyLoadoutSwitch_A
 	local settings = CustodyLoadoutSwitch and CustodyLoadoutSwitch.settings or {}
 
 	if settings.show_onscreen_button then
-		DelayedCalls:Add("CustodyLoadoutSwitch_ShowButton", 0.3, function()
+		DelayedCalls:Add("CustodyLoadoutSwitch_ShowButton", 0.35, function()
 			if game_state_machine:current_state_name() == "ingame_waiting_for_respawn" then
 				CustodyLoadoutSwitch:show_onscreen_button()
 			end
@@ -172,6 +232,7 @@ Hooks:PostHook(IngameWaitingForRespawnState, "at_exit", "CustodyLoadoutSwitch_Cl
 	DelayedCalls:Remove("CustodyLoadoutSwitch_ShowButton")
 
 	if CustodyLoadoutSwitch then
+		CustodyLoadoutSwitch.close_menu()
 		CustodyLoadoutSwitch:hide_onscreen_button()
 	end
 end)

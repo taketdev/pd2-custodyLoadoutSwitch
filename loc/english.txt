@@ -11,6 +11,16 @@
 	"cls_show_onscreen_button_title": "On-screen button in custody",
 	"cls_show_onscreen_button_desc": "Show a clickable button on screen while in custody to open the loadout menu.",
 
+	"cls_button_position_title": "On-screen button position",
+	"cls_button_position_desc": "Where the custody loadout button is shown on screen.",
+	"cls_pos_bottom_center": "Bottom Center",
+	"cls_pos_bottom_left": "Bottom Left",
+	"cls_pos_bottom_right": "Bottom Right",
+	"cls_pos_center": "Center",
+	"cls_pos_top_center": "Top Center",
+	"cls_pos_top_left": "Top Left",
+	"cls_pos_top_right": "Top Right",
+
 	"cls_keybind_open_title": "Open loadout menu keybind",
 	"cls_keybind_open_desc": "Keybind to open the loadout menu while in custody.",
 
