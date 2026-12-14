@@ -1,9 +1,10 @@
 {
 	"name": "Custody Loadout Switch",
 	"description": "Switch your saved equipment sets while in custody. The change takes effect on the next spawn after being traded.",
-	"author": "PayDay2Spieler",
+	"author": "diskri",
 	"version": "0.4",
 	"blt_version": 2,
+	"image": "mod.png",
 	"pre_hooks": [
 		{
 			"hook_id": "lib/entry",
